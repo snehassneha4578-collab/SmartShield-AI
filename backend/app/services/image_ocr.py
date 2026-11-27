@@ -38,7 +38,7 @@ def extract_text_from_image(image_data: bytes) -> str:
         extracted_text = pytesseract.image_to_string(
             prepared_image,
             lang="eng",
-            timeout=15
+            timeout=30
         )
     except TesseractNotFoundError as error:
         raise RuntimeError(
