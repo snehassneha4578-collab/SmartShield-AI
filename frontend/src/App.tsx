@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
+
 type Evidence = {
   indicator: string
   explanation: string
@@ -41,7 +43,7 @@ function App() {
 
     const checkHealth = async () => {
       try {
-        const response = await fetch('/health')
+        const response = await fetch(`${API_BASE_URL}/health`)
         if (active) setApiOnline(response.ok)
       } catch {
         if (active) setApiOnline(false)
@@ -75,13 +77,13 @@ function App() {
       let response: Response
 
       if (mode === 'message') {
-        response = await fetch('/api/analyze/message', {
+        response = await fetch(`${API_BASE_URL}/api/analyze/message`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message }),
         })
       } else if (mode === 'url') {
-        response = await fetch('/api/analyze/url', {
+        response = await fetch(`${API_BASE_URL}/api/analyze/url`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url }),
@@ -92,7 +94,7 @@ function App() {
         const formData = new FormData()
         formData.append('file', file)
 
-        response = await fetch('/api/analyze/screenshot', {
+        response = await fetch(`${API_BASE_URL}/api/analyze/screenshot`, {
           method: 'POST',
           body: formData,
         })
@@ -150,7 +152,7 @@ function App() {
           <div className="shield-mini">?</div>
           <strong>Stay alert. Stay protected.</strong>
           <p>Analyze suspicious content before you trust it.</p>
-          <small>SMARTSHIELD AI · v0.3.0</small>
+          <small>SMARTSHIELD AI Â· v0.3.0</small>
         </div>
       </aside>
 
@@ -184,7 +186,7 @@ function App() {
             </div>
             <div className="stat-card">
               <span className="stat-icon">?</span>
-              <div><small>ANALYSIS CHANNELS</small><strong>03</strong><span>Message · URL · Image</span></div>
+              <div><small>ANALYSIS CHANNELS</small><strong>03</strong><span>Message Â· URL Â· Image</span></div>
             </div>
             <div className="stat-card">
               <span className="stat-icon">?</span>
@@ -231,7 +233,7 @@ function App() {
                   <div className="upload-area">
                     <div className="upload-icon">?</div>
                     <strong>{file ? file.name : 'Choose an image to analyze'}</strong>
-                    <p>PNG, JPEG or WebP · Maximum 5 MB</p>
+                    <p>PNG, JPEG or WebP Â· Maximum 5 MB</p>
                     <input id="screenshot" type="file" accept="image/png,image/jpeg,image/webp" onChange={e => setFile(e.target.files?.[0] ?? null)} required />
                   </div>
                   <div className="input-meta"><span>OCR requires the backend OCR engine to be installed.</span></div>

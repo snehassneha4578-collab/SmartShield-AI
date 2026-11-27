@@ -1,4 +1,6 @@
-﻿from fastapi import FastAPI, HTTPException, UploadFile, File
+import os
+from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.services.message_detector import analyze_message
@@ -12,6 +14,18 @@ app = FastAPI(
     title="SmartShield AI",
     description="Multi-Channel Scam Detection and Risk Explanation Engine",
     version="0.3.0"
+)
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "*").split(",")
+    if origin.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
